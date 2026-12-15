@@ -694,18 +694,11 @@ async function submit(e) {
 
 // =====================================================
 // AVISO NAVIDEÑO
+// APARECE EN CADA CARGA DE PÁGINA
 // =====================================================
 
 function showChristmasNotice() {
     if (todayString() > NADAL_LAST_ORDER) {
-        return;
-    }
-
-    if (
-        sessionStorage.getItem(
-            'dds-christmas-notice-2026'
-        )
-    ) {
         return;
     }
 
@@ -809,11 +802,6 @@ function showChristmasNotice() {
     document.body.appendChild(overlay);
 
     const close = () => {
-        sessionStorage.setItem(
-            'dds-christmas-notice-2026',
-            'true'
-        );
-
         overlay.remove();
     };
 
