@@ -7,7 +7,7 @@ const H = {
 };
 
 const LAST_ORDER_DATE = '2027-01-03';
-const TORTELL_LEAD_DAYS = 7;
+const TORTELL_LEAD_DAYS = 3;
 const $ = s => document.querySelector(s);
 const money = n => new Intl.NumberFormat('ca-ES', {
     style: 'currency', currency: 'EUR'
@@ -100,7 +100,7 @@ function render() {
                     <span class="family">${esc(p.familia)}</span>
                     <h3>${esc(p.nombre)}</h3>
                     <p class="description">${esc(p.descripcion)}</p>
-                    ${isTortell(p) ? '<p><small>Calen 7 dies d’antelació.</small></p>' : ''}
+                    ${isTortell(p) ? `<p><small>Calen ${TORTELL_LEAD_DAYS} dies d’antelació.</small></p>` : ''}
                     <div class="price">${enabled ? `Des de ${money(min)}` : label}</div>
                     <button type="button" class="primary choose" data-product-index="${i}" ${enabled ? '' : 'disabled'}>
                         ${enabled ? 'Triar format' : 'No disponible'}
@@ -203,7 +203,7 @@ function setDeliveryDate() {
     el.removeAttribute('max');
     if (!el.value || el.value < el.min) el.value = el.min;
     const help = el.parentElement.querySelector('small');
-    if (help) help.textContent = rules.hasTortell ? 'Els Tortells requereixen 7 dies d’antelació.' : 'Últim dia per fer comandes: 3 de gener, inclòs.';
+    if (help) help.textContent = rules.hasTortell ? `Els Tortells requereixen ${TORTELL_LEAD_DAYS} dies d’antelació.` : 'Últim dia per fer comandes: 3 de gener, inclòs.';
     return true;
 }
 
@@ -277,7 +277,7 @@ function showReisNotice() {
         <p style="color:#795817;letter-spacing:.12em;font-size:.8rem;font-weight:700">DOLÇOS DE SEMPRE</p>
         <h2 id="reisTitle" style="font:700 1.65rem Georgia,serif">👑 Especial Reis</h2>
         <p id="reisDescription">Pots fer la teva comanda fins al <strong>3 de gener, inclòs</strong>.</p>
-        <p>Els Tortells de Reis s’han d’encarregar amb <strong>7 dies d’antelació</strong>.</p>
+        <p>Els Tortells de Reis s’han d’encarregar amb <strong>${TORTELL_LEAD_DAYS} dies d’antelació</strong>.</p>
         <button type="button" data-reis class="primary wide">Veure els Tortells</button>`;
     document.body.appendChild(dialog);
     dialog.addEventListener('close', () => dialog.remove(), { once: true });
